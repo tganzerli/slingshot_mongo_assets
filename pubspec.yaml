@@ -1,0 +1,30 @@
+name: slingshot_mongo_assets
+description: >
+  Opt-in build hook that bundles the pre-built slingshot_mongo native
+  library, so `dart build cli` ships it with the executable. Disables
+  `dart compile exe` for the app.
+version: 0.1.0
+
+repository: https://github.com/tganzerli/slingshot_mongo_assets
+topics:
+  - database
+  - mongodb
+  - ffi
+
+platforms:
+  linux:
+  macos:
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  code_assets: ^2.1.0
+  hooks: ^2.2.0
+  # Not imported: pins the resolver step that finds bundle/lib/.
+  slingshot: ^1.0.7
+
+dev_dependencies:
+  lints: ^4.0.0
+  slingshot_mongo: ^0.1.1
+  test: ^1.25.0
