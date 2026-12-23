@@ -13,6 +13,18 @@ dart build cli -o out
 There is nothing to import. The hook registers `native/<os>-<arch>/libnative_mongo.*` as a code asset, and the
 `slingshot` library resolver looks in `bundle/lib/` right after the executable's own directory.
 
+From the release after 0.1.0 on, this package accepts `slingshot_mongo` only up to the version whose library it carries.
+Upgrade both at once, and raise their lower bounds:
+
+```bash
+dart pub upgrade --tighten slingshot_mongo slingshot_mongo_assets
+```
+
+Then check in `pubspec.yaml` that the lower bound of `slingshot_mongo_assets` is above 0.1.0. Release 0.1.0 has no such
+limit: while the app still allows it, asking for a driver newer than the library of the latest companion makes the
+solver pick that old release, which runs on its older library, possibly with no warning. With the bound above 0.1.0,
+the solver reports the conflict instead.
+
 ## When not to add it
 
 Any package with a build hook makes `dart compile exe` refuse to build the app:

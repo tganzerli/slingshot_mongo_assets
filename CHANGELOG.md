@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0+1
+
+- Depends on `slingshot_mongo`, only up to the version whose library this package carries. Keep the lower bound of this
+  package above 0.1.0 in the app: release 0.1.0 has no such limit, and the solver can go back to it when the app asks
+  for a newer driver.
+- Same native library as 0.1.0; no change to the build hook.
+
 ## 0.1.0
 
 - First release. A build hook that registers the pre-built `libnative_mongo`

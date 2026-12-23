@@ -1,10 +1,8 @@
 /// An app that ships with `dart build cli` and this companion.
 ///
-/// In the app's `pubspec.yaml`:
+/// In the app's directory:
 ///
-///     dependencies:
-///       slingshot_mongo: ^0.1.1
-///       slingshot_mongo_assets: ^0.1.0
+///     dart pub add slingshot_mongo slingshot_mongo_assets
 ///
 /// Put this file in the app's `bin/`, then build and run (MongoDB up at
 /// 127.0.0.1:27017, or `SLINGSHOT_MONGO_URI` set):
