@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0+2
+
+**Upgrade together with `slingshot_mongo` 0.1.2**, which has security and memory fixes; see that package's changelog.
+
+- Accepts `slingshot_mongo` up to 0.1.2. Same native library as 0.1.0; no change to the build hook.
+
 ## 0.1.0+1
 
 - Depends on `slingshot_mongo`, only up to the version whose library this package carries. Keep the lower bound of this
